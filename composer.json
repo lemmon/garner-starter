@@ -1,0 +1,33 @@
+{
+    "name": "garner/starter",
+    "description": "Starter site for Garner, the flat-file PHP CMS for people and AI agents",
+    "license": "MIT",
+    "type": "project",
+    "require": {
+        "php": "^8.4",
+        "garner/cms": "^0.11"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/src/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    },
+    "scripts": {
+        "deploy": [
+            "@php vendor/bin/garner cache:clear --templates",
+            "@php vendor/bin/garner reindex"
+        ],
+        "start": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php vendor/bin/garner serve"
+        ]
+    },
+    "scripts-descriptions": {
+        "deploy": "Run after each deploy: clear compiled templates and rebuild the route index.",
+        "start": "Run the local development server."
+    }
+}

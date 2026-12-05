@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ["8.4", "8.5"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: pdo_sqlite
+          coverage: none
+      - run: composer validate --strict
+      - run: composer install --no-interaction
+      - run: composer audit
+      - run: vendor/bin/garner validate
+      - name: Request the home page and a missing page
+        run: |
+          vendor/bin/garner serve --port 8000 &
+          curl --silent --fail --retry 10 --retry-connrefused --retry-delay 1 http://localhost:8000/ | grep "Welcome to Garner"
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://localhost:8000/missing)" = 404
+
+  css:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm install
+      - run: npm run build

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% if page.path != '/' %}{{ page.title }} — {% endif %}{{ site.title }}{% endblock %}</title>
+  {% if page.description ?? null %}
+    <meta name="description" content="{{ page.description }}">
+  {% endif %}
+  {% if page is defined %}
+    <meta property="og:title" content="{{ block('title') }}">
+    {% if page.description ?? null %}
+      <meta property="og:description" content="{{ page.description }}">
+    {% endif %}
+    <meta property="og:url" content="{{ page.path == '/' ? site.url : page.url }}">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="{{ og_image(page.title ?? site.title, site.title) }}">
+    <meta property="og:image:alt" content="{{ block('title') }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+  {% endif %}
+  <link rel="stylesheet" href="{{ asset('assets/main.css') }}">
+  <script src="{{ asset('assets/main.js') }}" defer></script>
+
+  {# Breakpoint, viewport size and spacing rulers (Shift+G), outside production only. github.com/lemmon/dev-toolbar -#}
+  {% if not is_production %}
+    <script type="module" src="https://cdn.jsdelivr.net/gh/lemmon/dev-toolbar@1/dev-toolbar.js"></script>
+  {% endif %}
+</head>
+<body class="mx-auto flex min-h-svh max-w-3xl flex-col">
+
+  {#
+    body: the whole page chrome (header, main, footer). Override it only for
+    pages that replace the chrome, such as the 404 page.
+    main: the content inside <main>. Page templates override this one.
+  #}
+  {% block body %}
+    <header class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-4 px-4 py-12 md:px-6">
+      <a class="text-2xl underline" href="/">{{ site.title }}</a>
+
+      {% set links = site.children.reject(child => child.path == '/') %}
+      {% if links is not empty %}
+        <nav aria-label="Main">
+          <ul class="flex flex-wrap gap-x-8 gap-y-4 text-xl">
+            {% for child in links %}
+              <li>
+                <a
+                  class="underline aria-[current=page]:no-underline"
+                  href="{{ child.path }}"
+                  {% if page is defined and page.path == child.path %} aria-current="page"{% endif %}
+                >{{ child.title }}</a>
+              </li>
+            {% endfor %}
+          </ul>
+        </nav>
+      {% endif %}
+    </header>
+
+    <main class="flex-1">
+      {% block main %}
+        <section class="space-y-12 px-4 py-12 md:px-6">
+          <h1 class="text-5xl tracking-tight text-balance">{{ page.title }}</h1>
+
+          {% if content.main ?? null %}
+            <div class="copy text-xl">{{ content.main|markdown }}</div>
+          {% endif %}
+        </section>
+      {% endblock %}
+    </main>
+
+    <footer class="px-4 py-12 text-xl md:px-6">
+      <p>Built with <a class="underline" href="https://garnerphp.com/">Garner</a>, open source on <a class="underline" href="https://github.com/lemmon/garner-cms-php">GitHub</a>.</p>
+    </footer>
+  {% endblock %}
+
+  {# Cloned into every code block by src/js/copy-button.js. #}
+  <template id="copy-button">
+    <button
+      type="button"
+      class="copy-button relative m-2 flex cursor-pointer items-center justify-center self-start bg-transparent p-2.5 text-current/80 hover:bg-neutral-500/10 hover:text-foreground focus-visible:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-strong focus-visible:inset-ring-3 focus-visible:inset-ring-background"
+      aria-label="Copy to clipboard"
+    >
+      <span data-icon class="flex">{% include 'partials/icons/copy.twig' %}</span>
+      <span data-icon class="flex" hidden>{% include 'partials/icons/check.twig' %}</span>
+    </button>
+    <span class="sr-only" role="status"></span>
+  </template>
+
+</body>
+</html>

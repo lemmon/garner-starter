@@ -1,0 +1,9 @@
+.DS_Store
+/node_modules/
+/vendor/
+/runtime/
+/storage/
+/public/media/
+.env
+.env.*
+!.env.example

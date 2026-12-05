@@ -1,0 +1,14 @@
+RewriteEngine on
+
+# Published media lives at /media/<content-hash>/…, so a URL's content never changes.
+<IfModule mod_headers.c>
+  <If "%{REQUEST_URI} =~ m#^/media/# && -f %{REQUEST_FILENAME}">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+</IfModule>
+
+# Send hidden paths and everything that isn't a file to Garner.
+RewriteRule (^|/)\.(?!well-known/) index.php [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [L]

@@ -1,0 +1,5 @@
+* text=auto
+
+# Only for developing the starter, not part of a new site.
+/.github export-ignore
+/LICENSE export-ignore

@@ -1,0 +1,16 @@
+{
+  "private": true,
+  "devDependencies": {
+    "@tailwindcss/cli": "^4",
+    "esbuild": "~0.28",
+    "tailwindcss": "^4"
+  },
+  "scripts": {
+    "dev": "npm run dev:css -- --watch=always & npm run dev:js -- --watch=forever & wait",
+    "dev:css": "tailwindcss -i src/css/index.css -o public/assets/main.css --watch",
+    "dev:js": "esbuild src/js/index.js --bundle --outfile=public/assets/main.js --watch",
+    "build:css": "tailwindcss -i src/css/index.css -o public/assets/main.css --minify",
+    "build:js": "esbuild src/js/index.js --bundle --minify --outfile=public/assets/main.js --target=es2022,chrome105,firefox104,safari16",
+    "build": "npm run build:css && npm run build:js"
+  }
+}
