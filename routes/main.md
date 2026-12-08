@@ -11,30 +11,33 @@ There is no database and no admin panel. The site is a folder of files, so you c
 
 ## Next steps
 
-{.steps}
-1. ### Name the site
+:::steps
 
-   Set its title in `routes/+site.json`. It appears in the header, in the browser tab and on the preview image when someone shares a link.
+### Name the site
 
-2. ### Add a page
+Set its title in `routes/+site.json`. It appears in the header, in the browser tab and on the preview image when someone shares a link.
 
-   Create it from the command line, and it appears in the navigation on its own:
+### Add a page
 
-   ```sh
-   vendor/bin/garner page:create about --title="About"
-   ```
+Create it from the command line, and it appears in the navigation on its own:
 
-   Then write its text in `routes/about/main.md`.
+```sh
+vendor/bin/garner page:create about --title="About"
+```
 
-3. ### Change the layout
+Then write its text in `routes/about/main.md`.
 
-   Templates are in `app/templates/`, styles in `src/css/`. On localhost, press `Shift`{.kbd}+`G`{.kbd} for the [dev toolbar](https://github.com/lemmon/dev-toolbar), which shows the current breakpoint, the viewport size and spacing rulers.
+### Change the layout
 
-4. ### Work with an AI agent
+Templates are in `app/templates/`, styles in `src/css/`. On localhost, press `Shift`{.kbd}+`G`{.kbd} for the [dev toolbar](https://github.com/lemmon/dev-toolbar), which shows the current breakpoint, the viewport size and spacing rulers.
 
-   People and agents edit the same files, so you can review an agent's changes like any other. `AGENTS.md` shows the agent around and points it to Garner's own guide, `vendor/garner/cms/llms.txt`.
+### Work with an AI agent
 
-   Ask in plain words, such as "add a Contact page with our opening hours". As the site grows, add your own rules to `AGENTS.md`.
+People and agents edit the same files, so you can review an agent's changes like any other. `AGENTS.md` shows the agent around and points it to Garner's own guide, `vendor/garner/cms/llms.txt`.
+
+Ask in plain words, such as "add a Contact page with our opening hours". As the site grows, add your own rules to `AGENTS.md`.
+
+:::
 
 ## Going live
 

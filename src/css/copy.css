@@ -300,17 +300,23 @@
   }
 
   /*
-  | Steps: a numbered timeline for how-to content. In Markdown, put `{.steps}`
-  | on the line above an ordered list and start each item with a heading:
+  | Steps: a numbered timeline for how-to content. In Markdown, put headings
+  | between `:::steps` and `:::` (app/src/Markdown/Steps/):
   |
-  |   {.steps}
-  |   1. ### Download
+  |   :::steps
   |
-  |      Item body, indented to line up with the heading.
+  |   ### Download
   |
-  | Each item's number sits in an outlined circle, and a line joins it to the
-  | next one. The last item has no line, since nothing follows it. Step
-  | headings follow the h3 size, so they step up with it in `.copy.text-2xl`.
+  |   Step body.
+  |
+  |   :::
+  |
+  | Each step is an `li.step` with a `.step-title` (the heading) and a
+  | `.step-body`. Its number sits in a circle filled with the code block
+  | background, and a line of the same color joins it to the next one,
+  | stopping --step-line-gap short of both circles. The last step has no
+  | line, since nothing follows it. Step headings follow the h3 size, so
+  | they step up with it in `.copy.text-2xl`.
   |
   | --step-offset centers the circle on the heading's first line: the 36px
   | circle sits 1px above the 34px line of a text-3xl heading.
@@ -319,18 +325,17 @@
     --step-size: 2.25rem;
     --step-offset: -1px;
     --step-gap: 1.5rem;
+    --step-line-gap: 0.5rem;
+    /* The code block background, for the circles and the line. */
+    --step-color: var(--color-neutral-100);
     /* From the item's edge back to its circle's left edge. */
     --step-inset: calc((var(--step-size) + var(--step-gap)) * -1);
 
     padding-inline-start: calc(var(--step-size) + var(--step-gap));
 
-    & > li {
+    & > .step {
       position: relative;
       padding-inline-start: 0;
-
-      & > * + * {
-        margin-top: var(--copy-gap);
-      }
 
       &::before {
         content: counter(list-item);
@@ -345,34 +350,46 @@
         height: var(--step-size);
         margin: 0;
         border-radius: 50%;
-        outline: 1px solid var(--copy-rule);
-        outline-offset: -1px;
-        font-size: var(--text-xl);
+        background-color: var(--step-color);
+        /* A sans 1 is centered but seems to lean right; monospace digits
+           fill their cell evenly, so they look centered too. */
+        font-family: var(--font-mono);
+        font-size: var(--text-lg);
       }
     }
 
-    /* The line runs from the bottom of this circle to the top of the next
-       one, across the space between the items. */
-    & > li:not(:last-child)::after {
+    /* The line runs from below this circle to above the next one, across
+       the space between the items. */
+    & > .step:not(:last-child)::after {
       content: "";
       position: absolute;
-      inset-block-start: calc(var(--step-offset) + var(--step-size));
+      inset-block-start: calc(
+        var(--step-offset) + var(--step-size) + var(--step-line-gap)
+      );
       inset-block-end: calc(
-        (var(--copy-heading-space) + var(--step-offset)) * -1
+        var(--step-line-gap) - var(--copy-heading-space) - var(--step-offset)
       );
       inset-inline-start: calc(
         var(--step-inset) + var(--step-size) / 2 - 0.5px
       );
-      border-inline-start: 1px solid var(--copy-rule);
+      border-inline-start: 1px solid var(--step-color);
     }
 
-    & > li + li {
+    & > .step + .step {
       margin-top: var(--copy-heading-space);
     }
 
-    & > li > :is(h2, h3, h4) {
+    & .step-title > :is(h1, h2, h3, h4, h5, h6) {
       font-weight: 400;
       @apply text-3xl tracking-tight text-balance;
+    }
+
+    & .step-body {
+      margin-top: var(--copy-gap);
+
+      & > * + * {
+        margin-top: var(--copy-gap);
+      }
     }
   }
 
@@ -381,7 +398,7 @@
     --step-size: 2.5rem;
     --step-offset: 0px;
 
-    & > li > :is(h2, h3, h4) {
+    & .step-title > :is(h1, h2, h3, h4, h5, h6) {
       @apply text-4xl;
     }
   }

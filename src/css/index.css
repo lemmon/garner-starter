@@ -1,5 +1,7 @@
-/* Classes are read from templates and content only. */
+/* Classes are read from templates and content only. The PHP classes in
+   app/src are code, and words in their comments would read as classes. */
 @import "tailwindcss" source("../../app");
+@source not "../../app/src";
 @source "../../routes";
 
 /* `.copy`: styles for rendered Markdown */
