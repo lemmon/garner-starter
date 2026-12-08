@@ -181,8 +181,11 @@
 
     /* Code is a fixed 15px at every text size, unlike the rest of .copy,
        which scales in em. The 3px top and 2px bottom padding brings the box
-       to 23px, leaving 1px between 24px lines. */
+       to 23px, leaving 1px between 24px lines. `top: 1px` nudges the box
+       down onto the text's baseline. */
     & code {
+      position: relative;
+      top: 1px;
       font-size: calc(var(--text-base) - 1px);
       padding: 3px 4px 2px;
       background-color: var(--copy-tint);
@@ -225,6 +228,7 @@
         padding-inline: 1rem 0;
         font-size: inherit;
         line-height: inherit;
+        position: static;
         white-space: pre-wrap;
         /* Narrow screens break anywhere; wider ones wrap at spaces and
            split a word only when it can't fit a line. */
