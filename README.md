@@ -2,7 +2,8 @@
 
 Starting point for a site built with [Garner](https://garnerphp.com/)
 ([GitHub](https://github.com/lemmon/garner-cms-php)), the flat-file PHP CMS for people and
-AI agents. It has a home page, a layout, a 404 page and Tailwind CSS.
+AI agents. It has a home page, a layout, a 404 page, Tailwind CSS and an example page
+with images.
 
 ## Start a site
 
@@ -16,6 +17,15 @@ composer start
 
 The site runs at `http://localhost:8000`. Pages are in `routes/`, templates in
 `app/templates/`.
+
+## Remove the examples
+
+The starter shows a few Garner features with example content. Keep what you use and
+remove the rest:
+
+- **Images** (`/images`): delete `routes/images/`. The `gallery` template it uses,
+  `app/templates/gallery.twig`, shows the images beside any page that names it in
+  `+page.json`. Delete it too if no page does.
 
 ## Change the styles and scripts
 

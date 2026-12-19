@@ -19,16 +19,19 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
-          extensions: pdo_sqlite
+          extensions: pdo_sqlite, gd
           coverage: none
       - run: composer validate --strict
       - run: composer install --no-interaction
       - run: composer audit
       - run: vendor/bin/garner validate
-      - name: Request the home page and a missing page
+      - name: Request the home page, the example images page and a missing page
         run: |
           vendor/bin/garner serve --port 8000 &
           curl --silent --fail --retry 10 --retry-connrefused --retry-delay 1 http://localhost:8000/ | grep "Welcome to Garner"
+          curl --silent --fail http://localhost:8000/images > images.html
+          grep 'width="1440"' images.html && grep 'height="960"' images.html
+          grep -o '/media/[^ ]*/sailing-480w.webp' images.html | head -1 | xargs -I {} curl --silent --fail --output /dev/null http://localhost:8000{}
           test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://localhost:8000/missing)" = 404
 
   css:

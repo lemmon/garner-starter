@@ -2,6 +2,7 @@
 | Rich text styles for rendered Markdown.
 | Revision: 2026-11-03 (token-based rewrite, collapsing-margin flow)
 | Revision: 2026-12-05 (@property spacing, steps, keys, pixel-exact code)
+| Revision: 2026-12-18 (first and last blocks lose their outer margin)
 |
 | Every setting is a custom property on `.copy`, so a modifier class or a
 | page-level override only needs to swap values, never repeat selectors.
@@ -59,8 +60,10 @@
       margin-top: var(--copy-gap);
     }
 
-    /* Boxed and visual blocks keep extra air on both sides. */
-    & > :is(figure, table, pre, ol.steps) {
+    /* Boxed and visual blocks keep extra air on both sides. :where() keeps
+       this at one class, so :first-child and :last-child below still win
+       (:is() would take ol.steps' class and outrank them). */
+    & > :where(figure, table, pre, ol.steps) {
       margin-block: var(--copy-block-space);
     }
 

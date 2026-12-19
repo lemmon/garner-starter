@@ -19,3 +19,5 @@ every version in between: 0.x releases can contain breaking changes.
 - Run `npm run build` after changing styles or scripts, or using new Tailwind classes,
   and commit `public/assets/` with the change. The server doesn't need Node.
 - Run `vendor/bin/garner validate` after changing pages or content.
+- `routes/images/` is example content. The README's "Remove the examples" section
+  says how to remove it; do so when asked to clean up the starter.

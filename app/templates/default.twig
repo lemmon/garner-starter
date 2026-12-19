@@ -38,23 +38,6 @@
     {% block body %}
         <header class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-4 px-4 py-12 md:px-6">
             <a class="text-2xl underline" href="/">{{ site.title }}</a>
-
-            {% set links = site.children.reject(child => child.path == '/') %}
-            {% if links is not empty %}
-                <nav aria-label="Main">
-                    <ul class="flex flex-wrap gap-x-8 gap-y-4 text-xl">
-                        {% for child in links %}
-                            <li>
-                                <a
-                                    class="underline aria-[current=page]:no-underline"
-                                    href="{{ child.path }}"
-                                    {% if page is defined and page.path == child.path %} aria-current="page"{% endif %}
-                                >{{ child.title }}</a>
-                            </li>
-                        {% endfor %}
-                    </ul>
-                </nav>
-            {% endif %}
         </header>
 
         <main class="flex-1">
@@ -68,6 +51,28 @@
                 </section>
             {% endblock %}
         </main>
+
+        {# Every top-level page, with its description: grows as pages are added. #}
+        {% set links = site.children.reject(child => child.path == '/') %}
+        {% if links is not empty %}
+            <nav aria-label="Pages" class="px-4 py-12 md:px-6">
+                <div class="copy text-xl">
+                    <h2>Pages</h2>
+                    <ul>
+                        {% for child in links %}
+                            <li>
+                                <a
+                                    class="aria-[current=page]:no-underline"
+                                    href="{{ child.path }}"
+                                    {% if page is defined and page.path == child.path %} aria-current="page"{% endif %}
+                                >{{ child.title }}</a>
+                                {%- if child.description ?? null %}: {{ child.description }}{% endif %}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </nav>
+        {% endif %}
 
         <footer class="px-4 py-12 text-xl md:px-6">
             <p>Built with <a class="underline" href="https://garnerphp.com/">Garner</a>, open source on <a class="underline" href="https://github.com/lemmon/garner-cms-php">GitHub</a>.</p>

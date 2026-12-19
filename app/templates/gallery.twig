@@ -1,0 +1,43 @@
+{% extends 'default.twig' %}
+
+{#
+    A page with images: its text, then every image beside its +page.json, in
+    filename order. Alt text and a caption come from the image's sidecar file
+    (sailing.webp.json for sailing.webp); width and height are read from the image.
+
+    Garner writes each resized copy the first time a page asks for it, into
+    public/media/. srcset lists widths for the browser to pick from; widths
+    larger than the image are left out. sizes matches the layout: the column
+    is 45rem wide from 48rem up, and the viewport less its padding below.
+#}
+
+{% block main %}
+    <section class="space-y-12 px-4 py-12 md:px-6">
+        <h1 class="text-5xl tracking-tight text-balance">{{ page.title }}</h1>
+
+        <div class="copy text-xl">
+            {% if content.main ?? null %}
+                {{ content.main|markdown }}
+            {% endif %}
+
+            {% for image in page.files.images %}
+                <figure>
+                    {% set fallback = image.resize(1440) %}
+                    <img
+                        src="{{ fallback.url }}"
+                        srcset="{{ image.srcset([480, 720, 1080, 1440]) }}"
+                        sizes="(min-width: 48rem) 45rem, calc(100vw - 2rem)"
+                        alt="{{ image.alt }}"
+                        width="{{ fallback.width }}"
+                        height="{{ fallback.height }}"
+                        {% if not loop.first %} loading="lazy"{% endif %}
+                    >
+                    <figcaption>
+                        {% if image.get('caption') %}{{ image.get('caption') }}<br>{% endif %}
+                        <code>{{ image.filename }}</code>, {{ image.width }} × {{ image.height }}
+                    </figcaption>
+                </figure>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}
